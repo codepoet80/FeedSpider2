@@ -31,16 +31,13 @@ You need the following installed:
 
 ## Initial Setup
 
-After cloning the repository, run these commands:
+Enyo, Onyx and Layout are git submodules (`enyo-app/enyo`, `enyo-app/lib/onyx`, `enyo-app/lib/layout`) from webOSArchive's maintained Enyo 2.5: branch `2.5-webosarchive` of [enyo2](https://github.com/webOSArchive/enyo2), [enyo2-onyx](https://github.com/webOSArchive/enyo2-onyx) and [enyo2-layout](https://github.com/webOSArchive/enyo2-layout), shared with the other Enyo 2 apps. Clone with `--recurse-submodules`, or after cloning run:
 
 ```bash
-# Install Enyo framework dependencies
-cd enyo-app/enyo
-npm install
-cd ../..
+git submodule update --init
 ```
 
-**Note**: The "walker" dependency is NOT an npm package, but a custom Enyo build tool that's included in this repository (found by digging through git history).
+Enyo's build tools come with their dependencies, so no `npm install` is needed for them.
 
 ## Building
 
@@ -68,7 +65,7 @@ Build output will be in the `bin/` directory:
 ## Troubleshooting
 
 - If you get "this is not a cordova project" error, the build script will automatically install dependencies
-- If you get walker errors, make sure you ran `npm install` in `enyo-app/enyo/`
+- If you get "Cannot find module" errors from Enyo's tools, the submodules are missing: run `git submodule update --init`
 - Use Node 14.x - newer versions may have compatibility issues with the legacy Enyo 2.5.0 framework
 
 Contact

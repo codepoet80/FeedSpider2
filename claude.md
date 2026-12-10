@@ -29,8 +29,8 @@ This application MUST remain compatible with retro devices that do not support E
 
 ### 2. ENYO FRAMEWORK - DO NOT BREAK
 The Enyo 2.5.0 framework is critical to this application:
-- **Framework Source**: `enyo-app/enyo/` - Complete Enyo 2.5.0 framework source
-- **DO NOT** modify Enyo core files unless absolutely necessary
+- **Framework Source**: `enyo-app/enyo/` - Enyo 2.5.1.1, a git submodule (with `enyo-app/lib/onyx` and `enyo-app/lib/layout`) from webOSArchive/enyo2, branch `2.5-webosarchive`, shared with the other Enyo 2 apps
+- **DO NOT** modify Enyo core files here: fix them in the fork, then move the submodule pointer (`git submodule update --remote`)
 - **DO NOT** introduce breaking changes to Enyo components
 - Uses Enyo's kind() system for defining components
 - Uses Enyo's dependency system (enyo.depends())
@@ -290,7 +290,7 @@ Located in `source/views/`:
 - Be careful not to break existing build targets
 
 ### Updating Dependencies
-- Enyo libraries are vendored in `enyo-app/lib/`
+- Onyx and Layout are submodules in `enyo-app/lib/`; the other libraries there are vendored
 - Cordova plugins in `cordova-wrapper/package.json`
 - Avoid updating Enyo framework itself (legacy version)
 
