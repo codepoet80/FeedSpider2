@@ -36,3 +36,5 @@ www/
 /bin
 /app
 /www
+# Release signing config (keystore and passwords): never commit
+cordova-wrapper/build.json

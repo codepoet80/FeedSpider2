@@ -5,7 +5,7 @@ FeedSpider2 is an RSS feed reader application that syncs with multiple RSS servi
 
 **Key Facts:**
 - **App ID**: com.othelloventures.feedspider2
-- **Current Version**: 2.4.0
+- **Current Version**: 2.4.1
 - **Original Author**: Brent Hunter (Othello Ventures)
 - **Contact**: feedspider@feedspider.net
 - **Website**: http://www.feedspider.net
@@ -305,8 +305,18 @@ Located in `source/views/`:
 ### Android (.apk)
 - Built via Cordova
 - Requires Android SDK
-- cordova-android ^10.1.1
+- cordova-android ^10.1.2 (targetSdk 30; Gradle 7.1.1 needs JDK 11, not 17). `build.sh` removes and re-adds the platform at the version `cordova-wrapper/package.json` pins, and stops on a failed platform add or cordova build.
 - InAppBrowser plugin for link handling
+- versionName comes from `enyo-app/appinfo.json` (build.sh writes it into config.xml). versionCode is the one Cordova derives from it (2.4.1 → 20401).
+
+**Android releases (F-Droid).** FeedSpider is listed in the webOS Archive F-Droid repo (`~/Projects/fdroid-repo`: `metadata/` and `sources/com.othelloventures.feedspider2.yml`). That repo takes `feedspider-*-release.apk` from the newest GitHub release, and refuses any APK not signed by the pinned key (SHA-256 `9546873669ad…203b04`, the same key as Lunacy, Papyrus and Check Mate). The key is `~/Projects/Google Play Signing Keys/play-keystore.jks`: PKCS12, alias `upload`. Its password is the **first word** of `keypass` beside it. Never copy it into this repo. To release:
+1. Bump `version` in `enyo-app/appinfo.json` (and `cordova-wrapper/package.json`).
+2. Write a temporary `build.json` outside the repo (`{"android":{"release":{keystore, storePassword, alias:"upload", password, keystoreType:"pkcs12", packageType:"apk"}}}`). Run `FEEDSPIDER_BUILD_JSON=<it> ./build.sh webos android www --release`, then delete it. `cordova-wrapper/build.json` is git-ignored as a backstop.
+3. `apksigner verify --print-certs bin/feedspider-*-release.apk` must show the pinned SHA-256.
+4. Create a GitHub release attaching `feedspider-<version>-release.apk`, the `.ipk` and a zip of `bin/www`.
+5. Publishing to F-Droid happens on the machine holding the repo's own key: `python3 -I fetch-new.py com.othelloventures.feedspider2`, then upload `repo/` and `archive/` (see that repo's MAINTAINING.md).
+
+Release and debug builds are signed with different keys, and the APKs on earlier GitHub releases were debug builds. To switch between them on a device, uninstall the old one first.
 
 ### Web (www/)
 - Standard web deployment
