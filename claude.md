@@ -30,7 +30,7 @@ This application MUST remain compatible with retro devices that do not support E
 ### 2. ENYO FRAMEWORK - DO NOT BREAK
 The Enyo 2.5.0 framework is critical to this application:
 - **Framework Source**: `enyo-app/enyo/` - Enyo 2.5.1.1, a git submodule (with `enyo-app/lib/onyx` and `enyo-app/lib/layout`) from webOSArchive/enyo2, branch `2.5-webosarchive`, shared with the other Enyo 2 apps
-- **DO NOT** modify Enyo core files here: fix them in the fork, then move the submodule pointer (`git submodule update --remote`)
+- **DO NOT** modify Enyo core files here: fix them in the fork and push to `2.5-webosarchive`; `build.sh` moves the submodules to that branch's head on every build (commit the moved pointers; `ENYO_PIN=1` builds the recorded commits instead)
 - **DO NOT** introduce breaking changes to Enyo components
 - Uses Enyo's kind() system for defining components
 - Uses Enyo's dependency system (enyo.depends())

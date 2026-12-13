@@ -31,7 +31,7 @@ You need the following installed:
 
 ## Initial Setup
 
-Enyo, Onyx and Layout are git submodules (`enyo-app/enyo`, `enyo-app/lib/onyx`, `enyo-app/lib/layout`) from webOSArchive's maintained Enyo 2.5: branch `2.5-webosarchive` of [enyo2](https://github.com/webOSArchive/enyo2), [enyo2-onyx](https://github.com/webOSArchive/enyo2-onyx) and [enyo2-layout](https://github.com/webOSArchive/enyo2-layout), shared with the other Enyo 2 apps. Clone with `--recurse-submodules`, or after cloning run:
+Enyo, Onyx and Layout are git submodules (`enyo-app/enyo`, `enyo-app/lib/onyx`, `enyo-app/lib/layout`) from webOSArchive's maintained Enyo 2.5: branch `2.5-webosarchive` of [enyo2](https://github.com/webOSArchive/enyo2), [enyo2-onyx](https://github.com/webOSArchive/enyo2-onyx) and [enyo2-layout](https://github.com/webOSArchive/enyo2-layout), shared with the other Enyo 2 apps. `build.sh` moves them to that branch's head on every build, so a framework fix reaches the app at its next build: commit the moved submodule pointers with it. `ENYO_PIN=1 ./build.sh ...` builds the recorded commits instead, e.g. to rebuild an old release. Clone with `--recurse-submodules`, or after cloning run:
 
 ```bash
 git submodule update --init
